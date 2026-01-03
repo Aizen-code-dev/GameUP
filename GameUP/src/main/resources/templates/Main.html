@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('GameUP | Home')}"></head>
+
+<body>
+<header th:replace="~{fragments/navbar :: navbar}"></header>
+
+<section class="hero">
+  <h1>Fast & Secure Game Top-Ups</h1>
+  <p>MLBB • Roblox • Minecraft</p>
+  <a th:href="@{/store}" class="btn-primary">Visit Store</a>
+</section>
+
+<section class="features">
+  <div class="card">⚡ Instant Delivery</div>
+  <div class="card">🔒 100% Secure</div>
+  <div class="card">📘 Pro Game Guides</div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  menuToggle?.addEventListener("click", () => navLinks.classList.toggle("active"));
+</script>
+
+
+</body>
+</html>

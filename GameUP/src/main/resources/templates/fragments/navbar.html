@@ -1,0 +1,50 @@
+<nav th:fragment="navbar" class="navbar">
+  <div class="nav-container">
+
+    <!-- LOGO -->
+    <a th:href="@{/}" class="logo">
+      🎮 <span class="logo-text">GameUP</span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- LINKS -->
+    <ul class="nav-links" id="navLinks">
+      <li><a th:href="@{/store}">Store</a></li>
+      <li><a th:href="@{/topup}">Top-Up</a></li>
+      <li><a th:href="@{/guides}">Guides</a></li>
+      <li><a th:href="@{/about}">About</a></li>
+
+      <!-- LOGIN BUTTON (when not logged in) -->
+      <li class="auth-btn">
+        <a th:href="@{/login}" class="login-btn">Login</a>
+      </li>
+
+      <!-- PROFILE DROPDOWN (when logged in) -->
+      <li class="dropdown auth-profile">
+        <a class="profile-btn dropdown-toggle"
+           href="#"
+           role="button"
+           data-bs-toggle="dropdown"
+           aria-expanded="false">
+          <img src="/img/avatar.png" alt="profile">
+          <span>Player</span>
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" th:href="@{/profile}">My Profile</a></li>
+          <li><a class="dropdown-item" th:href="@{/orders}">My Orders</a></li>
+          <li><a class="dropdown-item" th:href="@{/wallet}">Wallet</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" th:href="@{/logout}">Logout</a></li>
+        </ul>
+      </li>
+    </ul>
+
+  </div>
+</nav>
