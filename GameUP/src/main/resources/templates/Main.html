@@ -7,6 +7,39 @@
 
 <header th:replace="~{fragments/navbar :: navbar}"></header>
 
+<!-- TRIPLE PANEL SWIPER -->
+<section class="triple-section">
+  <div class="triple-slider">
+
+    <!-- PREVIOUS -->
+    <div class="swiper slider-prev">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="/img/offers/offer3.png" alt=""></div>
+        <div class="swiper-slide"><img src="/img/offers/offer1.png" alt=""></div>
+        <div class="swiper-slide"><img src="/img/offers/offer2.png" alt=""></div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="swiper slider-center">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="/img/offers/offer1.png" alt=""></div>
+        <div class="swiper-slide"><img src="/img/offers/offer2.png" alt=""></div>
+        <div class="swiper-slide"><img src="/img/offers/offer3.png" alt=""></div>
+      </div>
+    </div>
+
+    <!-- NEXT -->
+    <div class="swiper slider-next">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="/img/offers/offer2.png" alt=""></div>
+        <div class="swiper-slide"><img src="/img/offers/offer3.png" alt=""></div>
+        <div class="swiper-slide"><img src="/img/offers/offer1.png" alt=""></div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
 
 <!-- GAMES -->
@@ -65,6 +98,37 @@
   const navLinks = document.getElementById("navLinks");
   menuToggle?.addEventListener("click", () => navLinks.classList.toggle("active"));
 </script>
+<script>
+  const prevSwiper = new Swiper(".slider-prev", {
+    loop: true,
+    speed: 800,
+    allowTouchMove: false,
+  });
+
+  const nextSwiper = new Swiper(".slider-next", {
+    loop: true,
+    speed: 800,
+    allowTouchMove: false,
+  });
+
+  const centerSwiper = new Swiper(".slider-center", {
+    loop: true,
+    speed: 800,
+    grabCursor: true,
+    autoplay: {
+      delay: 2800,
+      disableOnInteraction: false
+    },
+    controller: {
+      control: [prevSwiper, nextSwiper],
+    },
+  });
+
+  // Side click control
+  prevSwiper.el.addEventListener("click", () => centerSwiper.slidePrev());
+  nextSwiper.el.addEventListener("click", () => centerSwiper.slideNext());
+</script>
+
 
 </body>
 </html>

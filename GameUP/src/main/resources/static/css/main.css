@@ -108,3 +108,90 @@
     transform: translateY(-4px);
     box-shadow: 0 14px 28px rgba(34,197,94,0.25);
 }
+/* ---- TRIPLE PANEL SLIDER (UI IMPROVED) ---- */
+.triple-section {
+  padding: 40px 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.triple-slider {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  perspective: 1400px;
+}
+
+/* ---------- BASE SLIDER ---------- */
+.swiper {
+  overflow: hidden;
+  border-radius: 18px;
+  transition: all 0.4s ease;
+}
+
+.swiper-slide {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* fill card fully */
+  object-position: center; /* center image */
+  display: block;
+  transform: scale(1.02);  /* slight zoom to avoid gaps */
+  transition: transform 0.3s ease;
+}
+
+/* ================= DESKTOP (TRIPLE MODE) ================= */
+@media (min-width: 769px) {
+
+  /* SIDE SLIDERS */
+  .slider-prev,
+  .slider-next {
+    width: 220px;
+    height: 180px;    /* 16:9 aspect ratio */
+    opacity: 0.5;
+    filter: blur(2.5px);
+  }
+
+.slider-center:hover img {
+  transform: scale(1.04);
+}
+
+  /* CENTER SLIDER */
+  .slider-center {
+    width: 560px;     /* 16:9 aspect ratio */
+    height: 315px;
+    opacity: 1;
+    filter: none;
+    transform: scale(1.06);
+    z-index: 12;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.6);
+  }
+}
+
+/* ================= MOBILE (SINGLE MODE) ================= */
+@media (max-width: 768px) {
+
+  /* Hide side sliders */
+  .slider-prev,
+  .slider-next {
+    display: none;
+  }
+
+  /* Center slider only */
+  .slider-center {
+    width: 92vw;
+    height: calc(92vw * 9 / 16); /* maintain 16:9 ratio on mobile */
+    transform: none;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  }
+
+  .swiper-slide img {
+    transform: scale(1.0); /* remove desktop zoom for mobile */
+  }
+}
