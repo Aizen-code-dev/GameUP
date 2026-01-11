@@ -10,13 +10,28 @@
 .nav-container {
     max-width: 1200px;
     margin: auto;
-    padding: 14px 20px;
+    padding: 14px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-/* LINKS */
+/* LOGO (UNCHANGED FONT) */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.logo-text {
+    font-family: 'Orbitron', sans-serif; /* ❗ DO NOT TOUCH */
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #22c55e;
+    text-shadow: 0 0 8px rgba(34,197,94,0.6);
+}
+
+/* NAV LINKS */
 .nav-links {
     list-style: none;
     display: flex;
@@ -25,44 +40,34 @@
     margin: 0;
 }
 
-/* LINK STYLE */
+/* NAV TEXT FONT IMPROVED */
 .nav-links li a {
-    color: #cbd5f5;
+    font-family: 'Inter', sans-serif;   /* 🔥 modern readable font */
     font-size: 15px;
-    transition: color 0.3s ease;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #e5e7eb;
+    transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .nav-links li a:hover {
     color: #22c55e;
-}
-
-/* LOGO */
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.logo-text {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 22px;
-    letter-spacing: 1px;
-    color: #22c55e;
-    text-shadow: 0 0 8px rgba(34,197,94,0.6);
+    transform: translateY(-1px);
 }
 
 /* LOGIN BUTTON */
 .login-btn {
-    padding: 6px 14px;
-    border-radius: 6px;
+    padding: 7px 16px;
+    border-radius: 8px;
     border: 1px solid #22c55e;
-    color: #22c55e;
+    color: #22c55e !important;
     font-size: 14px;
+    font-weight: 600;
 }
 
 .login-btn:hover {
     background: #22c55e;
-    color: #020617;
+    color: #020617 !important;
 }
 
 /* PROFILE */
@@ -70,7 +75,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #e5e7eb;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e5e7eb !important;
 }
 
 .profile-btn img {
@@ -83,14 +90,104 @@
 /* DROPDOWN */
 .dropdown-menu {
     background: #020617;
+    border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px;
 }
 
 .dropdown-item {
-    color: #cbd5f5;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #e5e7eb !important;
+    border-radius: 6px;
 }
 
 .dropdown-item:hover {
-    background: rgba(34,197,94,0.15);
-    color: #22c55e;
+    background: rgba(34,197,94,0.2);
+    color: #22c55e !important;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 2px;
+    background: #e5e7eb;
+}
+
+/* 🔥 MOBILE RESPONSIVENESS IMPROVED */
+@media (max-width: 900px) {
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 64px;
+        right: 0;
+        width: 100%;
+        background: #020617;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+        gap: 14px;
+
+        /* animation */
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links li a {
+        font-size: 16px;
+        width: 100%;
+        display: block;
+        padding: 10px 0;
+    }
+
+    .login-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+
+/* REMOVE UNDERLINE FROM ALL NAVBAR LINKS */
+.navbar a,
+.navbar a:hover,
+.navbar a:focus {
+    text-decoration: none !important;
+}
+
+/* EXTRA SAFETY: BOOTSTRAP DROPDOWN */
+.dropdown-item {
+    text-decoration: none !important;
+}
+
+/* KEEP LOGO CLEAN (NO UNDERLINE EVER) */
+.logo,
+.logo:hover,
+.logo:focus {
+    text-decoration: none !important;
 }
