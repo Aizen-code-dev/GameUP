@@ -5,8 +5,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class MainController {
-    @GetMapping("/")
+    @GetMapping({"/","","/home"})
     public String Main(){
-        return "Main.html";
+        return "home/Main.html";
+    }
+
+    @GetMapping("/about")
+    public String about() {
+        return "home/about";
+    }
+
+    @GetMapping("/contact")
+    public String contact() {
+        return "home/help";
     }
 }

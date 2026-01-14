@@ -12,3 +12,37 @@ footer a {
 footer a:hover {
     color: #16a34a;
 }
+
+
+.footer-links {
+  margin: 10px 0;
+}
+
+.footer-links a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-payments {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.payment-icons {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-icons img {
+  height: 32px;
+  width: auto;
+  display: inline-block;
+}
